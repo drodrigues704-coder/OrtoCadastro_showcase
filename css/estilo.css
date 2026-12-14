@@ -120,6 +120,10 @@ tbody tr.total > * { font-weight: 600; }
 .gcp svg { width: 22px; height: 22px; display: block; overflow: visible; }
 
 /* Telemóvel: o painel é uma folha que sobe */
+/* Mapa estreito: a atribuição sobe para não tapar a leitura das coordenadas */
+@media (max-width: 1200px) {
+  .leaflet-bottom .leaflet-control-attribution { margin-bottom: 30px; }
+}
 @media (max-width: 820px) {
   body { display: block; }
   .planta { position: fixed; inset: 0 0 132px 0; padding: 0 6px 0 0; }
@@ -139,6 +143,5 @@ tbody tr.total > * { font-weight: 600; }
   .painel:not(.aberto) .conteudo { visibility: hidden; }
   .separadores, .conteudo { padding-left: 16px; padding-right: 16px; }
   fieldset label { min-height: 44px; }
-  .leaflet-bottom .leaflet-control-attribution { margin-bottom: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .painel { transition: none; } }

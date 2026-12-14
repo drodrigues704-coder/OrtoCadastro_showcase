@@ -91,10 +91,13 @@ export function metodo(catalogo, gcp) {
     + `Para verificar a posição usei o LiDAR da DGT de ${a.lidar.ano}. Os telhados de ${num(a.lidar.n_edificios)} edifícios coincidem a menos de ${num(a.lidar.desvio_max_m * 100)} cm. `
     + `As cotas dos GCP ficam, em mediana, a ${num(Math.abs(a.lidar.cota_mediana_cm))} cm do terreno LiDAR. `
     + "Esta verificação exclui um erro de base da ordem do metro, mas não comprova os centímetros.";
-  const o = a.ortofotos;
-  $("texto-ortofotos").textContent = `Com a ortofoto de 2021 ligada vê-se um desvio de cerca de ${num(o.desvio_m["2021"], 1)} m. `
-    + `Foi medido em ${num(o.n_passadeiras)} passadeiras. Nas mesmas marcas, a ortofoto de 2018 fica a ${num(o.desvio_m["2018"], 1)} m do ortomosaico. `
-    + `As duas ortofotos diferem entre si ${num(o.entre_si_m, 1)} m. Como o LiDAR concorda com o ortomosaico, o desvio é da ortofoto de 2021 neste local.`;
+  $("desvio-bases").append(tabela({
+    colunas: ["Mapa de base", "Distância", "Lado"],
+    linhas: a.bases.map((b) => [`${b.nome}, ${b.amostra}`, `${num(b.desvio_m, 1)} m`, b.lado]),
+  }));
+  $("texto-bases").textContent = "É o desvio de cada mapa de base face ao ortomosaico. "
+    + "Um erro no levantamento desviava as três bases para o mesmo lado. Aqui cada uma está desviada para um lado diferente. "
+    + "A maior diferença é a da ortofoto de 2021. No OpenStreetMap a largura das ruas é a do símbolo e não a real.";
 }
 
 /** Folha do telemóvel. No computador a classe não tem efeito. */

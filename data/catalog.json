@@ -1,6 +1,6 @@
 {
   "titulo": "OrtoCadastro",
-  "gerado_utc": "2026-12-14T22:46:35Z",
+  "gerado_utc": "2026-12-14T23:08:12Z",
   "digitalizacao_concluida": false,
   "crs": {
     "calculo": "EPSG:3763",
@@ -431,14 +431,26 @@
         "n_gcp": 11,
         "cota_mediana_cm": -6.4
       },
-      "ortofotos": {
-        "n_passadeiras": 2,
-        "desvio_m": {
-          "2018": 0.4,
-          "2021": 1.4
+      "bases": [
+        {
+          "nome": "DGT 2018",
+          "desvio_m": 0.4,
+          "lado": "sudoeste",
+          "amostra": "2 passadeiras"
         },
-        "entre_si_m": 1.8
-      }
+        {
+          "nome": "OpenStreetMap",
+          "desvio_m": 0.6,
+          "lado": "leste",
+          "amostra": "39 edifícios"
+        },
+        {
+          "nome": "DGT 2021",
+          "desvio_m": 1.4,
+          "lado": "nordeste",
+          "amostra": "2 passadeiras"
+        }
+      ]
     }
   },
   "recortes": [

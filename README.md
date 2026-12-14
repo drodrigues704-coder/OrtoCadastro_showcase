@@ -102,15 +102,17 @@ Um voo só com fotografias verticais costuma deixar a superfície ligeiramente a
 
 Com a ortofoto de 2021 por baixo, o ortomosaico parece deslocado. Nas duas passadeiras que medi, a diferença é de 1,4 m. Um erro nas coordenadas da base teria o mesmo aspeto, por isso fui verificar com o LiDAR da DGT de 2025.
 
-| Comparação com o ortomosaico | Diferença |
-|---|---:|
-| Telhados no LiDAR, 43 edifícios | menos de 0,3 m |
-| Ortofoto de 2018, 2 passadeiras | 0,4 m |
-| Ortofoto de 2021, 2 passadeiras | 1,4 m |
+Os telhados de 43 edifícios coincidem com o LiDAR a menos de 0,3 m. As cotas dos 11 GCP ficam, em mediana, 6 cm abaixo do terreno LiDAR.
 
-As cotas dos 11 GCP ficam, em mediana, 6 cm abaixo do terreno LiDAR. As duas ortofotos diferem 1,8 m entre si.
+Medi depois os três mapas de base da aplicação.
 
-O deslocamento é da ortofoto de 2021 neste local. A aplicação abre com a de 2018, mas a outra continua disponível. O LiDAR exclui um erro da ordem do metro. Não chega para comprovar os centímetros.
+| Mapa de base | Distância ao ortomosaico | Lado do desvio | Amostra |
+|---|---:|---|---|
+| Ortofoto da DGT, 2018 | 0,4 m | sudoeste | 2 passadeiras |
+| OpenStreetMap | 0,6 m | leste | 39 edifícios |
+| Ortofoto da DGT, 2021 | 1,4 m | nordeste | 2 passadeiras |
+
+Um erro no levantamento desviava as três bases para o mesmo lado. Aqui cada uma está desviada para um lado diferente. A maior diferença é a da ortofoto de 2021. A aplicação abre com a de 2018, mas a outra continua disponível. O LiDAR exclui um erro da ordem do metro. Não chega para comprovar os centímetros.
 
 ## Regras da digitalização
 
