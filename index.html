@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OrtoCadastro · Vieira do Minho</title>
+  <meta name="description" content="Exercício de cadastro predial de um bairro em Vieira do Minho, digitalizado no ArcGIS Pro sobre um ortomosaico de drone com 2 cm de píxel.">
+  <meta name="theme-color" content="#eef2f4">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#painel">Saltar para o painel</a>
+
+  <main class="planta" aria-label="Mapa">
+    <div id="coord-e" class="regua regua-e" aria-hidden="true"></div>
+    <div id="coord-n" class="regua regua-n" aria-hidden="true"></div>
+    <div class="mapa-caixa">
+      <div id="mapa" aria-label="Mapa do bairro com prédios e edifícios"></div>
+      <div id="divisor" role="slider" tabindex="0" aria-label="Posição da cortina entre o mapa de base e o ortomosaico de drone"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden><span aria-hidden="true"></span></div>
+      <button id="comparar" class="botao" type="button" aria-pressed="false">Comparar com a base</button>
+      <output id="leitura" class="leitura"></output>
+      <p id="aviso" class="aviso" role="status" aria-live="polite">A carregar os dados…</p>
+    </div>
+  </main>
+
+  <aside id="painel" class="painel" aria-label="Informação">
+    <button id="puxador" class="puxador" type="button" aria-expanded="false" aria-controls="conteudo">
+      <span class="puxador-barra" aria-hidden="true"></span>
+      <span class="puxador-texto">Abrir painel</span>
+    </button>
+    <header>
+      <h1>OrtoCadastro</h1>
+      <p>Cadastro predial de um bairro em Vieira do Minho, digitalizado sobre um ortomosaico de drone.</p>
+    </header>
+    <div class="separadores" role="tablist" aria-label="Secções do painel">
+      <button role="tab" id="tab-cadastro" aria-controls="sec-cadastro" aria-selected="true">Cadastro</button>
+      <button role="tab" id="tab-metodo" aria-controls="sec-metodo" aria-selected="false" tabindex="-1">Método</button>
+    </div>
+
+    <div id="conteudo" class="conteudo">
+      <section id="sec-cadastro" role="tabpanel" aria-labelledby="tab-cadastro">
+        <p id="em-curso" class="nota" hidden>Digitalização em curso. Faltam garagens e anexos, por isso o logradouro ainda está sobrestimado.</p>
+        <fieldset id="camadas"><legend>Camadas</legend></fieldset>
+        <fieldset id="bases"><legend>Mapa de base</legend></fieldset>
+        <div id="estatisticas"></div>
+      </section>
+
+      <section id="sec-metodo" role="tabpanel" aria-labelledby="tab-metodo" hidden>
+        <h2>Levantamento</h2>
+        <dl id="voo" class="ficha"></dl>
+
+        <h2>Precisão</h2>
+        <div id="precisao"></div>
+        <p id="texto-precisao"></p>
+
+        <h3>Erros por ponto no ajuste final</h3>
+        <div id="erros-gcp"></div>
+        <p id="texto-z"></p>
+
+        <h2>Posição absoluta</h2>
+        <p id="texto-absoluta"></p>
+
+        <h2>Digitalização</h2>
+        <ul>
+          <li>Os limites são os que se veem no terreno, como muros e vedações. Não são limites legais.</li>
+          <li>A área de implantação segue o contorno da cobertura. Inclui o beiral, por isso é maior do que a das paredes.</li>
+          <li>As ocupações de facto são registadas numa camada própria. Os prédios originais ficam como estavam.</li>
+          <li>As áreas são calculadas em EPSG:3763 a partir da geometria.</li>
+        </ul>
+
+        <h2>O que não é publicado</h2>
+        <p>Dados sobre os moradores e o ortomosaico em resolução total. Na app, a imagem fica limitada a cerca de 10 cm por píxel.</p>
+
+        <h2>Autor e fontes</h2>
+        <p><a href="https://drodrigues704-coder.github.io">Daniel Rodrigues</a>. Voo, pontos de controlo, processamento e digitalização próprios. Ortofotos de 2021 da Direção-Geral do Território, por WMS. Mapa © colaboradores do OpenStreetMap.</p>
+      </section>
+    </div>
+  </aside>
+
+  <noscript>Esta página precisa de JavaScript para mostrar o mapa.</noscript>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/proj4@2.15.0/dist/proj4.js"
+          integrity="sha384-xW3INKRIuZiGkhth61Bh5nbna+3oHENli5N2RUsGhI1IuqEnzYMJK9EGgdUVtwo+" crossorigin="anonymous"></script>
+  <script type="module" src="js/f9_main.js"></script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+{
+  "titulo": "OrtoCadastro",
+  "gerado_utc": "2026-12-14T22:08:52Z",
+  "digitalizacao_concluida": false,
+  "crs": {
+    "calculo": "EPSG:3763",
+    "publicacao": "EPSG:4326"
+  },
+  "extensao": [
+    [
+      41.6341731,
+      -8.1337246
+    ],
+    [
+      41.6356243,
+      -8.1312913
+    ]
+  ],
+  "camadas": [
+    {
+      "id": "ortomosaico",
+      "titulo": "Ortomosaico de drone",
+      "tipo": "tiles",
+      "caminho": "tiles/{z}/{x}/{y}.webp",
+      "zoom_min": 16,
+      "zoom_max": 20,
+      "limites": [
+        [
+          41.6341731,
+          -8.1337246
+        ],
+        [
+          41.6356243,
+          -8.1312913
+        ]
+      ],
+      "visivel": true
+    },
+    {
+      "id": "area_recorte",
+      "titulo": "Área de interesse",
+      "tipo": "geojson",
+      "caminho": "geojson/area_recorte.geojson",
+      "n": 1,
+      "campos": [
+        {
+          "nome": "area_m2",
+          "rotulo": "Área",
+          "unidade": "m²"
+        },
+        {
+          "nome": "perimetro_m",
+          "rotulo": "Perímetro",
+          "unidade": "m"
+        }
+      ],
+      "visivel": true
+    },
+    {
+      "id": "predios",
+      "titulo": "Prédios",
+      "tipo": "geojson",
+      "caminho": "geojson/predios.geojson",
+      "n": 30,
+      "campos": [
+        {
+          "nome": "id_predio",
+          "rotulo": "Prédio",
+          "unidade": ""
+        },
+        {
+          "nome": "tipo",
+          "rotulo": "Tipo",
+          "unidade": ""
+        },
+        {
+          "nome": "area_m2",
+          "rotulo": "Área",
+          "unidade": "m²"
+        },
+        {
+          "nome": "perimetro_m",
+          "rotulo": "Perímetro",
+          "unidade": "m"
+        },
+        {
+          "nome": "n_edificios",
+          "rotulo": "Edifícios",
+          "unidade": ""
+        },
+        {
+          "nome": "area_edificada_m2",
+          "rotulo": "Área edificada",
+          "unidade": "m²"
+        },
+        {
+          "nome": "logradouro_m2",
+          "rotulo": "Logradouro",
+          "unidade": "m²"
+        }
+      ],
+      "visivel": true
+    },
+    {
+      "id": "edificios",
+      "titulo": "Edifícios",
+      "tipo": "geojson",
+      "caminho": "geojson/edificios.geojson",
+      "n": 44,
+      "campos": [
+        {
+          "nome": "id_edif",
+          "rotulo": "Edifício",
+          "unidade": ""
+        },
+        {
+          "nome": "id_predio",
+          "rotulo": "Prédio",
+          "unidade": ""
+        },
+        {
+          "nome": "uso",
+          "rotulo": "Uso",
+          "unidade": ""
+        },
+        {
+          "nome": "area_m2",
+          "rotulo": "Área",
+          "unidade": "m²"
+        },
+        {
+          "nome": "perimetro_m",
+          "rotulo": "Perímetro",
+          "unidade": "m"
+        }
+      ],
+      "visivel": true
+    },
+    {
+      "id": "gcp",
+      "titulo": "Pontos de controlo (GCP)",
+      "tipo": "geojson",
+      "caminho": "geojson/gcp.geojson",
+      "n": 11,
+      "campos": [
+        {
+          "nome": "nome",
+          "rotulo": "Ponto",
+          "unidade": ""
+        },
+        {
+          "nome": "e_m",
+          "rotulo": "E (M)",
+          "unidade": "m"
+        },
+        {
+          "nome": "n_m",
+          "rotulo": "N (P)",
+          "unidade": "m"
+        },
+        {
+          "nome": "z_m",
+          "rotulo": "Cota",
+          "unidade": "m"
+        },
+        {
+          "nome": "rms_e_cm",
+          "rotulo": "RMS E no terreno",
+          "unidade": "cm"
+        },
+        {
+          "nome": "rms_n_cm",
+          "rotulo": "RMS N no terreno",
+          "unidade": "cm"
+        },
+        {
+          "nome": "rms_z_cm",
+          "rotulo": "RMS Z no terreno",
+          "unidade": "cm"
+        },
+        {
+          "nome": "erro_e_cm",
+          "rotulo": "Erro E",
+          "unidade": "cm"
+        },
+        {
+          "nome": "erro_n_cm",
+          "rotulo": "Erro N",
+          "unidade": "cm"
+        },
+        {
+          "nome": "erro_z_cm",
+          "rotulo": "Erro Z",
+          "unidade": "cm"
+        },
+        {
+          "nome": "erro_total_cm",
+          "rotulo": "Erro total",
+          "unidade": "cm"
+        },
+        {
+          "nome": "erro_px",
+          "rotulo": "Erro na imagem",
+          "unidade": "px"
+        },
+        {
+          "nome": "n_projecoes",
+          "rotulo": "Fotos em que foi marcado",
+          "unidade": ""
+        },
+        {
+          "nome": "check_no_teste",
+          "rotulo": "Check point no teste independente",
+          "unidade": ""
+        }
+      ],
+      "visivel": false
+    },
+    {
+      "id": "camaras",
+      "titulo": "Pontos de captura",
+      "tipo": "geojson",
+      "caminho": "geojson/camaras.geojson",
+      "n": 366,
+      "campos": [
+        {
+          "nome": "n",
+          "rotulo": "Foto n.º",
+          "unidade": ""
+        },
+        {
+          "nome": "z_m",
+          "rotulo": "Cota",
+          "unidade": "m"
+        }
+      ],
+      "visivel": false
+    }
+  ],
+  "estatisticas": {
+    "area_interesse_m2": 18162.2,
+    "predios": {
+      "n": 30,
+      "area_total_m2": 6344.0,
+      "area_media_m2": 211.5,
+      "area_mediana_m2": 156.0,
+      "area_min_m2": 145.5,
+      "area_max_m2": 1219.9,
+      "por_tipo": [
+        {
+          "tipo": "Urbano",
+          "n": 29,
+          "area_m2": 5124.1
+        },
+        {
+          "tipo": "Misto",
+          "n": 1,
+          "area_m2": 1219.9
+        }
+      ]
+    },
+    "edificios": {
+      "n": 44,
+      "area_total_m2": 2353.3,
+      "area_media_m2": 53.5,
+      "por_uso": [
+        {
+          "uso": "Habitação",
+          "n": 30,
+          "area_m2": 1912.0,
+          "area_media_m2": 63.7
+        },
+        {
+          "uso": "Garagem",
+          "n": 9,
+          "area_m2": 353.7,
+          "area_media_m2": 39.3
+        },
+        {
+          "uso": "Anexo",
+          "n": 5,
+          "area_m2": 87.7,
+          "area_media_m2": 17.5
+        }
+      ]
+    },
+    "logradouro": {
+      "area_total_m2": 3990.7,
+      "area_media_m2": 133.0
+    },
+    "ocupacoes": null
+  },
+  "levantamento": {
+    "data": "2026-12-05",
+    "drone": "DJI Mini 5 Pro",
+    "recetor": "Emlid Reach RS3",
+    "voo": {
+      "n_fotos": 366,
+      "n_alinhadas": 366,
+      "altura_m": 38.4,
+      "gsd_mm": 6.9,
+      "area_ha": 3.78,
+      "camara": "FC9313",
+      "focal_mm": 8.67,
+      "imagem_px": "8192 x 6144"
+    },
+    "ajuste": {
+      "tie_points": 700883,
+      "projecoes": 2798427,
+      "erro_reprojecao_px": 2.3,
+      "parametros": "f, cx, cy, k1-k3, p1, p2",
+      "precisao_alinhamento": "High",
+      "mascara": true,
+      "rolling_shutter": true
+    },
+    "calibracao": {
+      "F": {
+        "valor": 5467.73,
+        "erro": 2.1
+      },
+      "Cx": {
+        "valor": 7.51671,
+        "erro": 0.063
+      },
+      "Cy": {
+        "valor": 14.7261,
+        "erro": 0.053
+      },
+      "K1": {
+        "valor": 0.067044,
+        "erro": 6.8e-05
+      },
+      "K2": {
+        "valor": -0.146573,
+        "erro": 0.00024
+      },
+      "K3": {
+        "valor": 0.104346,
+        "erro": 0.00025
+      },
+      "P1": {
+        "valor": 0.000566081,
+        "erro": 2.4e-06
+      },
+      "P2": {
+        "valor": -4.33616e-05,
+        "erro": 2.7e-06
+      }
+    },
+    "profundidade": {
+      "qualidade": "High",
+      "filtro": "Moderate"
+    },
+    "nuvem": {
+      "pontos": 240173540
+    },
+    "dem": {
+      "resolucao_cm": 1.38
+    },
+    "ortomosaico": {
+      "resolucao_cm": 2.0,
+      "dimensao_px": "12 699 x 10 562"
+    },
+    "tempos": {
+      "correspondencia": "12 min 21 s",
+      "alinhamento": "13 min 29 s",
+      "otimizacao": "30 s",
+      "profundidade": "1 h 25 min",
+      "nuvem": "9 h 21 min",
+      "dem": "4 min 2 s",
+      "ortomosaico": "21 min 50 s"
+    },
+    "software": "Agisoft Metashape Professional 2.2.1",
+    "computador": {
+      "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "ram": "15.86 GB"
+    },
+    "gcp_terreno": {
+      "n": 11,
+      "solucao": [
+        "FIX"
+      ],
+      "correcao": [
+        "RTK"
+      ],
+      "rms_e_cm": [
+        1.2,
+        1.2
+      ],
+      "rms_n_cm": [
+        1.2,
+        1.2
+      ],
+      "rms_z_cm": [
+        1.1,
+        1.6
+      ],
+      "rms_lateral_cm": [
+        1.7,
+        1.8
+      ],
+      "distancia_max_base_m": 123
+    }
+  },
+  "precisao": {
+    "controlo": {
+      "n": 11,
+      "e_cm": 1.8,
+      "n_cm": 1.6,
+      "z_cm": 5.7,
+      "total_cm": 6.1,
+      "px": 1.6
+    },
+    "verificacao": {
+      "n": 3,
+      "e_cm": 2.3,
+      "n_cm": 1.0,
+      "z_cm": 12.0,
+      "pontos": [
+        "GCP_7",
+        "GCP_8",
+        "GCP_9"
+      ]
+    },
+    "confronto_dgt": {
+      "desvio_min_m": 0.7,
+      "desvio_max_m": 1.4,
+      "marcas": 2,
+      "entre_dgt_m": 1.7
+    }
+  },
+  "recortes": [
+    {
+      "id": "alvo_gcp",
+      "titulo": "Alvo do GCP_7",
+      "caminho": "recortes/alvo_gcp.jpg",
+      "largura_px": 350,
+      "altura_px": 250,
+      "pixel_cm": 2.0
+    },
+    {
+      "id": "rua",
+      "titulo": "Passadeira e GCP_4",
+      "caminho": "recortes/rua.jpg",
+      "largura_px": 900,
+      "altura_px": 550,
+      "pixel_cm": 2.0
+    },
+    {
+      "id": "telhados",
+      "titulo": "Telhados",
+      "caminho": "recortes/telhados.jpg",
+      "largura_px": 500,
+      "altura_px": 350,
+      "pixel_cm": 2.0
+    }
+  ],
+  "comparacao": {
+    "wms": "https://cartografia.dgterritorio.gov.pt/wms/ortos2021",
+    "camada": "Ortos2021-RGB",
+    "atribuicao": "Ortofotos 2021, Direção-Geral do Território",
+    "estatica": {
+      "drone": "recortes/comparacao_drone.jpg",
+      "dgt": "recortes/comparacao_dgt2021.jpg",
+      "largura_px": 840,
+      "altura_px": 600,
+      "pixel_cm": 10
+    }
+  }
+}

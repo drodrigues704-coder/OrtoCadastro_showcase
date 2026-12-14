@@ -1,0 +1,122 @@
+# OrtoCadastro
+
+Exercício de cadastro predial de um bairro em Vieira do Minho. Fiz o voo de drone, medi os pontos de controlo no terreno, processei o ortomosaico e digitalizei os prédios sobre ele no ArcGIS Pro.
+
+**[Abrir a aplicação](https://drodrigues704-coder.github.io/OrtoCadastro_showcase/)**
+
+A aplicação mostra o ortomosaico, os prédios, os edifícios, os pontos de controlo e os pontos de captura. Tem uma cortina para comparar o ortomosaico com a ortofoto de 2021 da Direção-Geral do Território. As coordenadas à volta do mapa estão em ETRS89 / PT-TM06.
+
+| Voo de drone, dezembro de 2026 | Ortofoto da DGT, 2021 |
+|---|---|
+| ![Ortomosaico de drone](data/recortes/comparacao_drone.jpg) | ![Ortofoto da DGT](data/recortes/comparacao_dgt2021.jpg) |
+
+As duas imagens mostram a mesma janela de 84 por 60 m.
+
+## Resultados
+
+<!-- estatisticas:inicio -->
+| | Número | Área (m²) |
+|---|---:|---:|
+| Prédios | 30 | 6 344,0 |
+| Habitação | 30 | 1 912,0 |
+| Garagem | 9 | 353,7 |
+| Anexo | 5 | 87,7 |
+| Total de edifícios | 44 | 2 353,3 |
+| Logradouro | | 3 990,7 |
+
+A área mediana dos prédios é de 156,0 m².
+
+A digitalização ainda está em curso. Faltam garagens e anexos, por isso o logradouro está sobrestimado.
+<!-- estatisticas:fim -->
+
+As áreas são calculadas em EPSG:3763 a partir da geometria. O logradouro é a área do prédio menos a dos edifícios.
+
+## Metodologia
+
+```mermaid
+flowchart LR
+  A[Voo, 366 fotos] --> C[Metashape]
+  B[11 GCP, RTK] --> C
+  C --> D[Ortomosaico 2 cm]
+  D --> E[Digitalização no ArcGIS Pro]
+  E --> F[Pipeline Python]
+  D --> F
+  F --> G[GeoJSON, tiles e catálogo]
+  G --> H[Aplicação web]
+```
+
+### Voo
+
+| | |
+|---|---|
+| Data | 5 de dezembro de 2026 |
+| Drone | DJI Mini 5 Pro |
+| Fotografias | 366, com o gimbal a −90º |
+| Altura de voo | 38,4 m |
+| GSD | 6,9 mm |
+| Área coberta | 3,78 ha |
+
+### Pontos de controlo
+
+Medi 11 alvos com um Emlid Reach RS3 em RTK. Todos ficaram com solução FIX. O RMS foi de 1,2 cm em cada eixo planimétrico e de 1,1 a 1,6 cm em altitude. As cotas são ortométricas, com o modelo GeodPT08.
+
+A correção veio de uma base local, a 123 m no máximo. Obtive as coordenadas da base pela ReNEP, a rede de estações permanentes da DGT. Os 1,2 cm são relativos a essa base.
+
+| Alvo do GCP_7, a 2 cm por píxel | Passadeira e GCP_4, a 2 cm por píxel |
+|---|---|
+| ![Alvo do GCP_7](data/recortes/alvo_gcp.jpg) | ![Passadeira e GCP_4](data/recortes/rua.jpg) |
+
+### Processamento
+
+Usei o Agisoft Metashape 2.2.1.
+
+- Máscara para o trem de aterragem, que aparecia nas fotografias.
+- Compensação do rolling shutter.
+- Autocalibração de f, cx, cy, k1 a k3, p1 e p2.
+- As 366 fotografias ficaram alinhadas, com erro de reprojeção de 2,3 px.
+
+| Produto | Resultado | Tempo |
+|---|---|---:|
+| Nuvem densa | 240 milhões de pontos | 9 h 21 min |
+| DEM | 1,38 cm por píxel | 4 min |
+| Ortomosaico | 2 cm por píxel | 22 min |
+
+![Telhados a 2 cm por píxel](data/recortes/telhados.jpg)
+
+## Precisão
+
+| RMSE (cm) | E | N | Z |
+|---|---:|---:|---:|
+| Teste independente, 3 check points | 2,3 | 1,0 | 12,0 |
+| Ajuste final, 11 GCP de controlo | 1,8 | 1,6 | 5,7 |
+
+No teste independente, os pontos GCP_7, GCP_8 e GCP_9 ficaram fora do ajuste. É esta linha que mede a qualidade do levantamento. No ajuste final usei os 11 pontos como controlo, com um erro total de 6,1 cm e de 1,6 px nas imagens.
+
+### O erro em altitude tem um padrão
+
+Os quatro pontos do centro do bairro têm erro positivo, entre 4,8 e 8,9 cm. Na periferia o erro é negativo em seis dos sete pontos e chega a −10,9 cm no GCP_1.
+
+Um voo só com fotografias verticais costuma deixar a superfície ligeiramente abaulada. É a explicação mais provável, mas falta confirmá-la com fotografias oblíquas. Os três check points estão no centro, onde este efeito é maior. As áreas dos prédios são planimétricas e não dependem dele.
+
+### Comparação com a DGT
+
+Em duas passadeiras, o ortomosaico ficou a 0,7 a 1,4 m das ortofotos da DGT de 2018 e de 2021. As duas ortofotos também diferem entre si cerca de 1,7 m. A comparação exclui um erro grosseiro de posição. Não serve para comprovar os centímetros.
+
+## Regras da digitalização
+
+- Os limites são aparentes. Segui muros e vedações visíveis no ortomosaico.
+- A área de implantação segue o contorno da cobertura. Inclui o beiral, por isso é maior do que a área medida pelas paredes.
+- As ocupações de facto ficam numa camada própria. Não alteram os prédios originais.
+- A topologia é validada no ArcGIS Pro, com regras contra sobreposições e buracos entre prédios.
+
+## Limites deste trabalho
+
+É um exercício técnico. Os limites não são legais e não substituem a carta cadastral, o registo predial nem o BUPi.
+
+Não publico dados sobre os moradores. O ortomosaico completo também não está aqui. Na aplicação a imagem fica a cerca de 10 cm por píxel, e a 2 cm só há os três recortes desta página.
+
+O código do pipeline está num repositório privado.
+
+## Autor
+
+[Daniel Rodrigues](https://drodrigues704-coder.github.io)
