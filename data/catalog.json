@@ -1,6 +1,6 @@
 {
   "titulo": "OrtoCadastro",
-  "gerado_utc": "2026-12-14T22:08:52Z",
+  "gerado_utc": "2026-12-14T22:46:35Z",
   "digitalizacao_concluida": false,
   "crs": {
     "calculo": "EPSG:3763",
@@ -23,7 +23,7 @@
       "tipo": "tiles",
       "caminho": "tiles/{z}/{x}/{y}.webp",
       "zoom_min": 16,
-      "zoom_max": 20,
+      "zoom_max": 21,
       "limites": [
         [
           41.6341731,
@@ -424,10 +424,21 @@
       ]
     },
     "confronto_dgt": {
-      "desvio_min_m": 0.7,
-      "desvio_max_m": 1.4,
-      "marcas": 2,
-      "entre_dgt_m": 1.7
+      "lidar": {
+        "ano": 2025,
+        "n_edificios": 43,
+        "desvio_max_m": 0.3,
+        "n_gcp": 11,
+        "cota_mediana_cm": -6.4
+      },
+      "ortofotos": {
+        "n_passadeiras": 2,
+        "desvio_m": {
+          "2018": 0.4,
+          "2021": 1.4
+        },
+        "entre_si_m": 1.8
+      }
     }
   },
   "recortes": [
@@ -457,9 +468,20 @@
     }
   ],
   "comparacao": {
-    "wms": "https://cartografia.dgterritorio.gov.pt/wms/ortos2021",
-    "camada": "Ortos2021-RGB",
-    "atribuicao": "Ortofotos 2021, Direção-Geral do Território",
+    "ortofotos": [
+      {
+        "ano": 2018,
+        "wms": "https://cartografia.dgterritorio.gov.pt/wms/ortos2018",
+        "camada": "Ortos2018-RGB",
+        "atribuicao": "Ortofotos 2018, Direção-Geral do Território"
+      },
+      {
+        "ano": 2021,
+        "wms": "https://cartografia.dgterritorio.gov.pt/wms/ortos2021",
+        "camada": "Ortos2021-RGB",
+        "atribuicao": "Ortofotos 2021, Direção-Geral do Território"
+      }
+    ],
     "estatica": {
       "drone": "recortes/comparacao_drone.jpg",
       "dgt": "recortes/comparacao_dgt2021.jpg",

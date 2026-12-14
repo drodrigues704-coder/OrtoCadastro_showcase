@@ -88,9 +88,13 @@ export function metodo(catalogo, gcp) {
     + "Falta confirmar com fotos oblíquas. As áreas são planimétricas e não dependem deste erro.";
   $("texto-absoluta").textContent = `Os GCP foram medidos com uma base RTK local, a ${num(v.gcp_terreno.distancia_max_base_m)} m no máximo. `
     + `As coordenadas da base vieram da ReNEP, a rede de estações permanentes da DGT. Os ${num(v.gcp_terreno.rms_e_cm[1], 1)} cm por eixo são relativos à base. `
-    + `Em ${num(a.marcas)} passadeiras, o desvio face às ortofotos da DGT foi de ${num(a.desvio_min_m, 1)} a ${num(a.desvio_max_m, 1)} m. `
-    + `As ortofotos de 2018 e de 2021 também diferem entre si cerca de ${num(a.entre_dgt_m, 1)} m. `
-    + "A comparação exclui erros grosseiros, mas não comprova os centímetros.";
+    + `Para verificar a posição usei o LiDAR da DGT de ${a.lidar.ano}. Os telhados de ${num(a.lidar.n_edificios)} edifícios coincidem a menos de ${num(a.lidar.desvio_max_m * 100)} cm. `
+    + `As cotas dos GCP ficam, em mediana, a ${num(Math.abs(a.lidar.cota_mediana_cm))} cm do terreno LiDAR. `
+    + "Esta verificação exclui um erro de base da ordem do metro, mas não comprova os centímetros.";
+  const o = a.ortofotos;
+  $("texto-ortofotos").textContent = `Com a ortofoto de 2021 ligada vê-se um desvio de cerca de ${num(o.desvio_m["2021"], 1)} m. `
+    + `Foi medido em ${num(o.n_passadeiras)} passadeiras. Nas mesmas marcas, a ortofoto de 2018 fica a ${num(o.desvio_m["2018"], 1)} m do ortomosaico. `
+    + `As duas ortofotos diferem entre si ${num(o.entre_si_m, 1)} m. Como o LiDAR concorda com o ortomosaico, o desvio é da ortofoto de 2021 neste local.`;
 }
 
 /** Folha do telemóvel. No computador a classe não tem efeito. */

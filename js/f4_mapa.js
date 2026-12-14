@@ -76,12 +76,11 @@ export function criarMapa(catalogo, geojson, avisar) {
   mapa.createPane("pontos").style.zIndex = 420;
   mapa.fitBounds(catalogo.extensao);
 
-  const cmp = catalogo.comparacao;
   const bases = {
-    dgt: {
-      titulo: "Ortofoto da DGT, 2021",
-      camada: L.tileLayer.wms(cmp.wms, { layers: cmp.camada, format: "image/jpeg", maxZoom: ZOOM_MAXIMO, attribution: cmp.atribuicao }),
-    },
+    ...Object.fromEntries(catalogo.comparacao.ortofotos.map((o) => [`dgt${o.ano}`, {
+      titulo: `Ortofoto da DGT, ${o.ano}`,
+      camada: L.tileLayer.wms(o.wms, { layers: o.camada, format: "image/jpeg", maxZoom: ZOOM_MAXIMO, attribution: o.atribuicao }),
+    }])),
     osm: {
       titulo: "OpenStreetMap",
       camada: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {

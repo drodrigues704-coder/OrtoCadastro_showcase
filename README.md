@@ -4,7 +4,7 @@ Exercício de cadastro predial de um bairro em Vieira do Minho. Fiz o voo de dro
 
 **[Abrir a aplicação](https://drodrigues704-coder.github.io/OrtoCadastro_showcase/)**
 
-A aplicação mostra o ortomosaico, os prédios, os edifícios, os pontos de controlo e os pontos de captura. Tem uma cortina para comparar o ortomosaico com a ortofoto de 2021 da Direção-Geral do Território. As coordenadas à volta do mapa estão em ETRS89 / PT-TM06.
+A aplicação mostra o ortomosaico, os prédios, os edifícios, os pontos de controlo e os pontos de captura. Tem uma cortina para comparar o ortomosaico com as ortofotos de 2018 ou de 2021 da Direção-Geral do Território. As coordenadas à volta do mapa estão em ETRS89 / PT-TM06.
 
 | Voo de drone, dezembro de 2026 | Ortofoto da DGT, 2021 |
 |---|---|
@@ -98,9 +98,19 @@ Os quatro pontos do centro do bairro têm erro positivo, entre 4,8 e 8,9 cm. Na 
 
 Um voo só com fotografias verticais costuma deixar a superfície ligeiramente abaulada. É a explicação mais provável, mas falta confirmá-la com fotografias oblíquas. Os três check points estão no centro, onde este efeito é maior. As áreas dos prédios são planimétricas e não dependem dele.
 
-### Comparação com a DGT
+### Verificação com dados da DGT
 
-Em duas passadeiras, o ortomosaico ficou a 0,7 a 1,4 m das ortofotos da DGT de 2018 e de 2021. As duas ortofotos também diferem entre si cerca de 1,7 m. A comparação exclui um erro grosseiro de posição. Não serve para comprovar os centímetros.
+Com a ortofoto de 2021 por baixo, o ortomosaico parece deslocado. Nas duas passadeiras que medi, a diferença é de 1,4 m. Um erro nas coordenadas da base teria o mesmo aspeto, por isso fui verificar com o LiDAR da DGT de 2025.
+
+| Comparação com o ortomosaico | Diferença |
+|---|---:|
+| Telhados no LiDAR, 43 edifícios | menos de 0,3 m |
+| Ortofoto de 2018, 2 passadeiras | 0,4 m |
+| Ortofoto de 2021, 2 passadeiras | 1,4 m |
+
+As cotas dos 11 GCP ficam, em mediana, 6 cm abaixo do terreno LiDAR. As duas ortofotos diferem 1,8 m entre si.
+
+O deslocamento é da ortofoto de 2021 neste local. A aplicação abre com a de 2018, mas a outra continua disponível. O LiDAR exclui um erro da ordem do metro. Não chega para comprovar os centímetros.
 
 ## Regras da digitalização
 
@@ -113,7 +123,7 @@ Em duas passadeiras, o ortomosaico ficou a 0,7 a 1,4 m das ortofotos da DGT de 2
 
 É um exercício técnico. Os limites não são legais e não substituem a carta cadastral, o registo predial nem o BUPi.
 
-Não publico dados sobre os moradores. O ortomosaico completo também não está aqui. Na aplicação a imagem fica a cerca de 10 cm por píxel, e a 2 cm só há os três recortes desta página.
+Não publico dados sobre os moradores. O ortomosaico completo também não está aqui. Na aplicação a imagem fica a cerca de 6 cm por píxel, e a 2 cm só há os três recortes desta página.
 
 O código do pipeline está num repositório privado.
 

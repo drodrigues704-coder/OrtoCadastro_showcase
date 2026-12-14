@@ -46,7 +46,7 @@ async function iniciar() {
     // Comparar só faz sentido com o ortomosaico e uma base ligados.
     const orto = document.querySelector('[name="ortomosaico"]');
     if (!orto.checked) orto.click();
-    if (estado.base === "nenhuma") document.querySelector('[name="base"][value="dgt"]').click();
+    if (estado.base === "nenhuma") document.querySelector('[name="base"]').click();
   });
   m.mapa.on("moveend", guardar);
   aviso.textContent = "";

@@ -2,7 +2,7 @@
 
 export const DADOS = "data/";
 
-export const ZOOM_MAXIMO = 22;      // acima de 20 os tiles são só ampliados
+export const ZOOM_MAXIMO = 23;      // acima de 21 os tiles são só ampliados
 export const ZOOM_ROTULOS = 19;
 
 export const CORES_USO = {
