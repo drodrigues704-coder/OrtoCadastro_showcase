@@ -102,7 +102,7 @@ export function metodo(catalogo, gcp) {
     return;
   }
   $("texto-absoluta").textContent = base
-    + `Para verificar a posição usei o LiDAR da DGT de ${a.lidar.ano}. Os telhados de ${num(a.lidar.n_edificios)} edifícios coincidem a menos de ${num(a.lidar.desvio_max_m * 100)} cm. `
+    + `Para verificar a posição usei o LiDAR da DGT de ${a.lidar.ano}. Desloquei os contornos de ${num(a.lidar.n_edificios)} edifícios sobre os pontos de telhado e de solo. A melhor deslocação fica a menos de ${num(a.lidar.desvio_max_m * 100)} cm, com 95 % de confiança. `
     + `As cotas dos GCP ficam, em mediana, a ${num(Math.abs(a.lidar.cota_mediana_cm))} cm do terreno LiDAR. `
     + "Esta verificação exclui um erro de base da ordem do metro, mas não comprova os centímetros.";
   $("bloco-bases").hidden = false;

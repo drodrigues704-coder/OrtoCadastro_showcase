@@ -62,6 +62,8 @@ flowchart LR
 
 Medi 11 alvos com um Emlid Reach RS3 em RTK. Todos ficaram com solução FIX. O RMS foi de 1,2 cm em cada eixo planimétrico e de 1,1 a 1,6 cm em altitude. As cotas são ortométricas, com o modelo GeodPT08.
 
+Os alvos chamam-se GCP_0 a GCP_9 e BASE. Apesar do nome, o BASE é um alvo como os outros, medido com o recetor móvel. A estação base RTK ficou a cerca de 31 m dele.
+
 A correção veio de uma base local, a 123 m no máximo. Obtive as coordenadas da base pela ReNEP, a rede de estações permanentes da DGT. Os 1,2 cm são relativos a essa base.
 
 | Alvo do GCP_7, a 2 cm por píxel | Passadeira e GCP_4, a 2 cm por píxel |
@@ -104,7 +106,9 @@ Um voo só com fotografias verticais costuma deixar a superfície ligeiramente a
 
 Com a ortofoto de 2021 por baixo, o ortomosaico parece deslocado. Nas duas passadeiras que medi, a diferença é de 1,4 m. Um erro nas coordenadas da base teria o mesmo aspeto, por isso fui verificar com o LiDAR da DGT de 2025.
 
-Os telhados de 43 edifícios coincidem com o LiDAR a menos de 0,3 m. As cotas dos 11 GCP ficam, em mediana, 6 cm abaixo do terreno LiDAR.
+Usei 43 edifícios com pontos LiDAR de telhado e de solo à volta. Desloquei o contorno de cada um numa grelha de ±2 m, em passos de 10 cm. Em cada deslocação contei os pontos de telhado que ficam dentro e os de solo que ficam fora. A melhor deslocação média foi de 0,1 m para oeste e 0,1 m para sul. Reamostrei os edifícios 1000 vezes. O intervalo de 95 % fica todo a menos de 0,3 m do ortomosaico.
+
+Nas cotas, ajustei um plano aos pontos de solo LiDAR a menos de 1 m de cada alvo. Os 11 alvos ficam, em mediana, 6 cm abaixo desse plano.
 
 Medi depois os três mapas de base da aplicação.
 
@@ -124,7 +128,7 @@ Em cada mapa de base, a seta liga o ortomosaico à posição das mesmas marcas. 
 
 - Todos os prédios estão delimitados por muros. Na maioria dos casos o muro vê-se bem no ortomosaico. Em alguns prédios não se vê com clareza e o limite é uma interpretação minha.
 - A área de implantação segue o contorno da cobertura. Inclui o beiral, por isso é maior do que a área medida pelas paredes.
-- As ocupações de facto ficam numa camada própria. Não alteram os prédios originais.
+- As ocupações de facto vão ficar numa camada própria, sem alterar os prédios originais. Essa camada ainda não existe.
 - A topologia é validada no ArcGIS Pro, com regras contra sobreposições e buracos entre prédios.
 
 <!-- limites:inicio -->
@@ -146,11 +150,15 @@ O pipeline é um conjunto de scripts Python que corre sempre que a digitalizaç�
 7. Junta tudo num catálogo, `data/catalog.json`. A aplicação constrói camadas, pop-ups e tabelas a partir dele.
 8. Gera este site. A publicação é cancelada se aparecer um campo não autorizado, um dado pessoal do CSV do Emlid, metadados EXIF, um caminho local, um GeoTIFF ou tiles acima do zoom 21.
 
-Há 44 testes automáticos. Confirmam, por exemplo, que o logradouro é igual à área dos prédios menos a dos edifícios e que cada ficheiro do catálogo existe com os campos declarados.
+Os testes automáticos confirmam, por exemplo, que o logradouro é igual à área dos prédios menos a dos edifícios e que cada ficheiro do catálogo existe com o número de elementos, os campos e a área total declarados.
 
 ## Dados
 
 Os GeoJSON publicados estão em [`data/geojson`](data/geojson). As coordenadas estão em EPSG:4326 e as áreas em metros quadrados, calculadas em EPSG:3763. Os campos de cada camada estão descritos em [`data/catalog.json`](data/catalog.json).
+
+Cada edifício identifica-se pelo par `id_predio` e `id_edif`. O `id_edif` recomeça em cada prédio, por isso há um E1 em quase todos.
+
+Nos pontos de controlo, os campos `erro_e_cm`, `erro_n_cm` e `erro_z_cm` são os resíduos do ajuste final, com os 11 alvos como controlo. Do teste independente só guardei o RMSE dos três check points.
 
 ## Ferramentas
 

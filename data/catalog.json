@@ -1,6 +1,6 @@
 {
   "titulo": "OrtoCadastro",
-  "gerado_utc": "2026-12-15T01:13:21Z",
+  "gerado_utc": "2026-12-15T01:25:34Z",
   "digitalizacao_concluida": false,
   "crs": {
     "calculo": "EPSG:3763",
@@ -186,22 +186,22 @@
         },
         {
           "nome": "erro_e_cm",
-          "rotulo": "Erro E",
+          "rotulo": "Erro E no ajuste final",
           "unidade": "cm"
         },
         {
           "nome": "erro_n_cm",
-          "rotulo": "Erro N",
+          "rotulo": "Erro N no ajuste final",
           "unidade": "cm"
         },
         {
           "nome": "erro_z_cm",
-          "rotulo": "Erro Z",
+          "rotulo": "Erro Z no ajuste final",
           "unidade": "cm"
         },
         {
           "nome": "erro_total_cm",
-          "rotulo": "Erro total",
+          "rotulo": "Erro total no ajuste final",
           "unidade": "cm"
         },
         {
