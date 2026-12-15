@@ -4,6 +4,8 @@ Exercício de cadastro predial de um bairro em Vieira do Minho. Fiz o voo de dro
 
 **[Abrir a aplicação](https://drodrigues704-coder.github.io/OrtoCadastro_showcase/)**
 
+![A aplicação, com os prédios e os edifícios sobre o ortomosaico](captura_app.jpg)
+
 A aplicação mostra o ortomosaico, os prédios, os edifícios, os pontos de controlo e os pontos de captura. Tem uma cortina para comparar o ortomosaico com as ortofotos de 2018 ou de 2021 da Direção-Geral do Território. As coordenadas à volta do mapa estão em ETRS89 / PT-TM06.
 
 | Voo de drone, dezembro de 2026 | Ortofoto da DGT, 2021 |
@@ -120,18 +122,49 @@ Em cada mapa de base, a seta liga o ortomosaico à posição das mesmas marcas. 
 
 ## Regras da digitalização
 
-- Os limites são aparentes. Segui muros e vedações visíveis no ortomosaico.
+- Todos os prédios estão delimitados por muros. Na maioria dos casos o muro vê-se bem no ortomosaico. Em alguns prédios não se vê com clareza e o limite é uma interpretação minha.
 - A área de implantação segue o contorno da cobertura. Inclui o beiral, por isso é maior do que a área medida pelas paredes.
 - As ocupações de facto ficam numa camada própria. Não alteram os prédios originais.
 - A topologia é validada no ArcGIS Pro, com regras contra sobreposições e buracos entre prédios.
+
+Um limite bem desenhado mostra onde está o muro. Não mostra se o muro coincide com o limite legal do prédio.
+
+## Pipeline
+
+O pipeline é um conjunto de scripts Python que corre sempre que a digitalização muda. O código fica privado. As etapas são estas:
+
+1. Lê os prédios, os edifícios e a área de interesse da geodatabase do ArcGIS Pro, sem a alterar.
+2. Valida a geometria. Repara polígonos inválidos e avisa quando um edifício sai do prédio ou quando dois prédios se sobrepõem. Se encontrar dois prédios com o mesmo identificador, interrompe a corrida.
+3. Recalcula áreas e perímetros em EPSG:3763. Os valores escritos na geodatabase não são usados.
+4. Lê o relatório do Metashape. Lê também os ficheiros exportados das câmaras e dos marcadores. Confirma que as coordenadas dos GCP são as mesmas no Emlid e no Metashape. O RMSE recalculado tem de ser igual ao do relatório.
+5. Recorta o ortomosaico pela área de interesse e gera tiles WebP do zoom 16 ao 21.
+6. Escreve os GeoJSON em EPSG:4326, com 7 casas decimais e só com os campos autorizados.
+7. Junta tudo num catálogo, `data/catalog.json`. A aplicação constrói camadas, pop-ups e tabelas a partir dele.
+8. Gera este site. A publicação é cancelada se aparecer um campo não autorizado, um dado pessoal do CSV do Emlid, metadados EXIF, um caminho local, um GeoTIFF ou tiles acima do zoom 21.
+
+Há 44 testes automáticos. Confirmam, por exemplo, que o logradouro é igual à área dos prédios menos a dos edifícios e que cada ficheiro do catálogo existe com os campos declarados.
+
+## Dados
+
+Os GeoJSON publicados estão em [`data/geojson`](data/geojson). As coordenadas estão em EPSG:4326 e as áreas em metros quadrados, calculadas em EPSG:3763. Os campos de cada camada estão descritos em [`data/catalog.json`](data/catalog.json).
+
+## Ferramentas
+
+| Etapa | Ferramenta |
+|---|---|
+| Voo | DJI Mini 5 Pro |
+| Pontos de controlo | Emlid Reach RS3 |
+| Fotogrametria | Agisoft Metashape Professional 2.2.1 |
+| Digitalização e topologia | ArcGIS Pro 3.0.3 |
+| Pipeline | Python 3.11, GDAL 3.13, GeoPandas 1.2, Shapely 2.2, pyproj 3.7, Pillow 13 |
+| Verificação com LiDAR | laspy 2.7 |
+| Aplicação | Leaflet 1.9.4 e proj4js 2.15, sem compilação |
 
 ## Limites deste trabalho
 
 É um exercício técnico. Os limites não são legais e não substituem a carta cadastral, o registo predial nem o BUPi.
 
 Não publico dados sobre os moradores. O ortomosaico completo também não está aqui. Na aplicação a imagem fica a cerca de 6 cm por píxel, e a 2 cm só há os três recortes desta página.
-
-O código do pipeline está num repositório privado.
 
 ## Autor
 
