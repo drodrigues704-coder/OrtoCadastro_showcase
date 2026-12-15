@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 340" width="330" height="340" role="img" aria-labelledby="esq-t esq-d" font-family="Public Sans, system-ui, sans-serif" font-size="13">
+<title id="esq-t">Desvio de cada mapa de base face ao ortomosaico de drone</title>
+<desc id="esq-d">DGT 2018: 0,4 m para sudoeste, medido em 2 passadeiras. OpenStreetMap: 0,6 m para sudeste, medido em 39 edifícios. DGT 2021: 1,4 m para nordeste, medido em 2 passadeiras.</desc>
+<defs><clipPath id="esq-janela"><rect x="14.0" y="14.0" width="302.0" height="251.7"/></clipPath><marker id="ponta0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#257de0"/></marker><marker id="ponta1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f47230"/></marker><marker id="ponta2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#00b894"/></marker></defs>
+<rect width="330" height="340" fill="#fff"/>
+<g clip-path="url(#esq-janela)" stroke="#c5ced6" fill="none">
+<circle cx="117.9" cy="131.8" r="53.5"/>
+<circle cx="117.9" cy="131.8" r="107.1"/>
+<circle cx="117.9" cy="131.8" r="160.6"/>
+<circle cx="117.9" cy="131.8" r="214.2"/>
+<path d="M117.9 14.0V265.7M14.0 131.8H316.0"/></g>
+<text x="121.9" y="74.3" fill="#4a5a6b" font-size="11">0,5 m</text>
+<text x="228.0" y="127.80000000000001" fill="#4a5a6b" font-size="11">1,0 m</text>
+<text x="281.5" y="127.80000000000001" fill="#4a5a6b" font-size="11">1,5 m</text>
+<text x="111.9" y="25.0" text-anchor="end" fill="#4a5a6b" font-weight="600">N</text>
+<text x="111.9" y="262.7" text-anchor="end" fill="#4a5a6b" font-weight="600">S</text>
+<text x="314.0" y="145.8" text-anchor="end" fill="#4a5a6b" font-weight="600">E</text>
+<text x="16.0" y="145.8" text-anchor="start" fill="#4a5a6b" font-weight="600">O</text>
+<g><title>LiDAR 2025, telhados de 43 edifícios: margem a 95 % de −0,2 a 0,1 m em E e de −0,2 a 0,0 m em N</title><rect x="96.5" y="131.8" width="32.1" height="21.4" fill="none" stroke="#14253a" stroke-dasharray="3 2"/><path d="M102.2 142.5h10M107.2 137.5v10" stroke="#14253a" stroke-width="2"/><text x="91.5" y="135.8" text-anchor="end" fill="#14253a" paint-order="stroke" stroke="#fff" stroke-width="4">LiDAR</text></g>
+<g><title>DGT 2018: 0,4 m para sudoeste, mediana de 2 passadeiras</title>
+<circle cx="96.5" cy="174.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"><title>DGT 2018, uma marca: 0,4 m</title></circle>
+<circle cx="96.5" cy="163.9" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"><title>DGT 2018, uma marca: 0,4 m</title></circle>
+<line x1="117.9" y1="131.8" x2="96.5" y2="169.3" stroke="#257de0" stroke-width="3" marker-end="url(#ponta0)"/>
+<text x="92.0" y="189.1" text-anchor="end" fill="#14253a" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">DGT 2018</text></g>
+<g><title>OpenStreetMap: 0,6 m para sudeste, mediana de 39 edifícios</title>
+<circle cx="138.2" cy="156.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,3 m</title></circle>
+<circle cx="203.6" cy="121.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,8 m</title></circle>
+<circle cx="213.2" cy="124.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,9 m</title></circle>
+<circle cx="219.6" cy="151.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 1,0 m</title></circle>
+<circle cx="216.4" cy="104.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 1,0 m</title></circle>
+<circle cx="131.8" cy="100.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,3 m</title></circle>
+<circle cx="202.5" cy="135.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,8 m</title></circle>
+<circle cx="62.2" cy="92.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,6 m</title></circle>
+<circle cx="178.9" cy="158.6" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,6 m</title></circle>
+<circle cx="190.7" cy="144.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,7 m</title></circle>
+<circle cx="115.7" cy="182.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,5 m</title></circle>
+<circle cx="173.6" cy="145.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,5 m</title></circle>
+<circle cx="157.5" cy="157.5" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,4 m</title></circle>
+<circle cx="127.5" cy="180.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,5 m</title></circle>
+<circle cx="167.1" cy="210.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,9 m</title></circle>
+<circle cx="154.3" cy="233.5" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 1,0 m</title></circle>
+<circle cx="114.7" cy="199.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,6 m</title></circle>
+<circle cx="156.4" cy="168.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,5 m</title></circle>
+<circle cx="192.8" cy="140.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,7 m</title></circle>
+<circle cx="131.8" cy="172.5" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,4 m</title></circle>
+<circle cx="189.6" cy="153.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,7 m</title></circle>
+<circle cx="181.1" cy="145.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,6 m</title></circle>
+<circle cx="197.1" cy="140.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,7 m</title></circle>
+<circle cx="144.7" cy="166.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,4 m</title></circle>
+<circle cx="161.8" cy="154.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,5 m</title></circle>
+<circle cx="176.8" cy="150.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,6 m</title></circle>
+<circle cx="125.4" cy="160.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,3 m</title></circle>
+<circle cx="153.2" cy="168.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,5 m</title></circle>
+<circle cx="180.0" cy="177.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,7 m</title></circle>
+<circle cx="178.9" cy="198.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,8 m</title></circle>
+<circle cx="169.3" cy="175.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,6 m</title></circle>
+<circle cx="202.5" cy="208.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 1,1 m</title></circle>
+<circle cx="204.6" cy="198.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 1,0 m</title></circle>
+<circle cx="170.4" cy="169.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,6 m</title></circle>
+<circle cx="191.8" cy="192.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,9 m</title></circle>
+<circle cx="163.9" cy="147.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,5 m</title></circle>
+<circle cx="193.9" cy="181.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,8 m</title></circle>
+<circle cx="143.6" cy="145.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,3 m</title></circle>
+<circle cx="186.4" cy="150.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"><title>OpenStreetMap, uma marca: 0,7 m</title></circle>
+<line x1="117.9" y1="131.8" x2="173.6" y2="157.5" stroke="#f47230" stroke-width="3" marker-end="url(#ponta1)"/>
+<text x="181.8" y="173.3" text-anchor="start" fill="#14253a" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">OpenStreetMap</text></g>
+<g><title>DGT 2021: 1,4 m para nordeste, mediana de 2 passadeiras</title>
+<circle cx="246.4" cy="46.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"><title>DGT 2021, uma marca: 1,4 m</title></circle>
+<circle cx="246.4" cy="46.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"><title>DGT 2021, uma marca: 1,4 m</title></circle>
+<line x1="117.9" y1="131.8" x2="246.4" y2="46.1" stroke="#00b894" stroke-width="3" marker-end="url(#ponta2)"/>
+<text x="253.9" y="41.1" text-anchor="start" fill="#14253a" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">DGT 2021</text></g>
+<circle cx="117.9" cy="131.8" r="3.5" fill="#14253a"/>
+<text x="14" y="294" fill="#4a5a6b" font-size="12">Centro: ortomosaico de drone.</text>
+<text x="14" y="312" fill="#4a5a6b" font-size="12">Seta: desvio mediano. Ponto: cada marca medida.</text>
+<text x="14" y="330" fill="#4a5a6b" font-size="12">Caixa tracejada: margem do LiDAR, a 95 %.</text>
+</svg>

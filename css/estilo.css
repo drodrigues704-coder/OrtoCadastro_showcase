@@ -80,6 +80,8 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .separadores button:hover { color: var(--tinta); }
 .separadores button[aria-selected="true"] { color: var(--tinta); border-color: var(--azul); }
+.esquema { margin: 0 0 12px; }
+.esquema svg { display: block; width: 100%; height: auto; }
 .nota { background: #fdf3cf; padding: 10px 12px; margin: 0 0 20px; font-size: 14px; }
 
 fieldset { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }

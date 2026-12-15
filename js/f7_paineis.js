@@ -1,4 +1,5 @@
 /* f7: painel lateral. Todos os números vêm do catálogo ou dos GeoJSON. */
+import { DADOS } from "./f1_config.js";
 import { el, num, comSinal, data, tabela } from "./f3_formatos.js";
 import { corUso, simboloGcp } from "./f4_mapa.js";
 
@@ -56,7 +57,7 @@ export function estatisticas(catalogo) {
 
 export function metodo(catalogo, gcp) {
   const v = catalogo.levantamento;
-  const { controlo: c, verificacao: k, confronto_dgt: a } = catalogo.precisao;
+  const { controlo: c, verificacao: k, confronto: a } = catalogo.precisao;
   const ficha = [
     ["Voo", data(v.data)], ["Drone", v.drone], ["Fotos", `${num(v.voo.n_fotos)}, gimbal a −90º`],
     ["Altura de voo", `${num(v.voo.altura_m, 1)} m`], ["GSD", `${num(v.voo.gsd_mm, 1)} mm`],
@@ -86,18 +87,28 @@ export function metodo(catalogo, gcp) {
   $("texto-z").textContent = "O erro em Z não é aleatório. Nos quatro pontos do centro do bairro é positivo. Na periferia é quase sempre negativo. "
     + "É o padrão que um voo só com fotos verticais costuma deixar, com a superfície ligeiramente abaulada. "
     + "Falta confirmar com fotos oblíquas. As áreas são planimétricas e não dependem deste erro.";
-  $("texto-absoluta").textContent = `Os GCP foram medidos com uma base RTK local, a ${num(v.gcp_terreno.distancia_max_base_m)} m no máximo. `
-    + `As coordenadas da base vieram da ReNEP, a rede de estações permanentes da DGT. Os ${num(v.gcp_terreno.rms_e_cm[1], 1)} cm por eixo são relativos à base. `
+  const base = `Os GCP foram medidos com uma base RTK local, a ${num(v.gcp_terreno.distancia_max_base_m)} m no máximo. `
+    + `As coordenadas da base vieram da ReNEP, a rede de estações permanentes da DGT. Os ${num(v.gcp_terreno.rms_e_cm[1], 1)} cm por eixo são relativos à base. `;
+  if (!a) {
+    $("texto-absoluta").textContent = base + "A verificação com dados externos ainda não foi feita.";
+    return;
+  }
+  $("texto-absoluta").textContent = base
     + `Para verificar a posição usei o LiDAR da DGT de ${a.lidar.ano}. Os telhados de ${num(a.lidar.n_edificios)} edifícios coincidem a menos de ${num(a.lidar.desvio_max_m * 100)} cm. `
     + `As cotas dos GCP ficam, em mediana, a ${num(Math.abs(a.lidar.cota_mediana_cm))} cm do terreno LiDAR. `
     + "Esta verificação exclui um erro de base da ordem do metro, mas não comprova os centímetros.";
+  $("bloco-bases").hidden = false;
   $("desvio-bases").append(tabela({
     colunas: ["Mapa de base", "Distância", "Lado"],
-    linhas: a.bases.map((b) => [`${b.nome}, ${b.amostra}`, `${num(b.desvio_m, 1)} m`, b.lado]),
+    linhas: a.bases.map((b) => [`${b.nome}, ${b.amostra}`, `${num(b.distancia_m, 1)} m`, b.lado]),
   }));
-  $("texto-bases").textContent = "É o desvio de cada mapa de base face ao ortomosaico. "
+  $("texto-bases").textContent = "Cada seta liga o ortomosaico, no centro, à posição das mesmas marcas no mapa de base. "
     + "Um erro no levantamento desviava as três bases para o mesmo lado. Aqui cada uma está desviada para um lado diferente. "
     + "A maior diferença é a da ortofoto de 2021. No OpenStreetMap a largura das ruas é a do símbolo e não a real.";
+  // SVG gerado pelo pipeline: entra no DOM para as dicas de cada seta e ponto funcionarem
+  fetch(DADOS + a.esquema).then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+    .then((svg) => { $("esquema-bases").innerHTML = svg; })
+    .catch(() => { $("esquema-bases").textContent = "Não foi possível carregar o esquema. A tabela tem os mesmos valores."; });
 }
 
 /** Folha do telemóvel. No computador a classe não tem efeito. */

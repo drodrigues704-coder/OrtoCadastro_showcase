@@ -106,13 +106,17 @@ Os telhados de 43 edifícios coincidem com o LiDAR a menos de 0,3 m. As cotas do
 
 Medi depois os três mapas de base da aplicação.
 
+<!-- verificacao:inicio -->
+![Esquema com o desvio de cada mapa de base face ao ortomosaico](data/esquemas/desvios.svg)
+
 | Mapa de base | Distância ao ortomosaico | Lado do desvio | Amostra |
 |---|---:|---|---|
-| Ortofoto da DGT, 2018 | 0,4 m | sudoeste | 2 passadeiras |
-| OpenStreetMap | 0,6 m | leste | 39 edifícios |
-| Ortofoto da DGT, 2021 | 1,4 m | nordeste | 2 passadeiras |
+| DGT 2018 | 0,4 m | sudoeste | 2 passadeiras |
+| OpenStreetMap | 0,6 m | sudeste | 39 edifícios |
+| DGT 2021 | 1,4 m | nordeste | 2 passadeiras |
+<!-- verificacao:fim -->
 
-Um erro no levantamento desviava as três bases para o mesmo lado. Aqui cada uma está desviada para um lado diferente. A maior diferença é a da ortofoto de 2021. A aplicação abre com a de 2018, mas a outra continua disponível. O LiDAR exclui um erro da ordem do metro. Não chega para comprovar os centímetros.
+Em cada mapa de base, a seta liga o ortomosaico à posição das mesmas marcas. Um erro no levantamento desviava as três bases para o mesmo lado. Aqui cada uma está desviada para um lado diferente. A maior diferença é a da ortofoto de 2021. A aplicação abre com a de 2018, mas a outra continua disponível. O LiDAR exclui um erro da ordem do metro. Não chega para comprovar os centímetros.
 
 ## Regras da digitalização
 
