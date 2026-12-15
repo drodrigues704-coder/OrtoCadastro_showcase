@@ -26,7 +26,7 @@ As duas imagens mostram a mesma janela de 84 por 60 m.
 
 A área mediana dos prédios é de 156,0 m².
 
-A digitalização ainda está em curso. Faltam garagens e anexos, por isso o logradouro está sobrestimado.
+A digitalização ainda está em curso, com garagens e anexos ainda incompletos. Por isso o logradouro está sobrestimado.
 <!-- estatisticas:fim -->
 
 As áreas são calculadas em EPSG:3763 a partir da geometria. O logradouro é a área do prédio menos a dos edifícios.
