@@ -127,6 +127,10 @@ Em cada mapa de base, a seta liga o ortomosaico à posição das mesmas marcas. 
 - As ocupações de facto ficam numa camada própria. Não alteram os prédios originais.
 - A topologia é validada no ArcGIS Pro, com regras contra sobreposições e buracos entre prédios.
 
+<!-- limites:inicio -->
+Limites incertos: P020 na parte lateral. P022, P023 e P024 na parte de trás, junto ao monte.
+<!-- limites:fim -->
+
 Um limite bem desenhado mostra onde está o muro. Não mostra se o muro coincide com o limite legal do prédio.
 
 ## Pipeline

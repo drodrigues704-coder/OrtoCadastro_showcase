@@ -58,6 +58,14 @@ export function estatisticas(catalogo) {
 export function metodo(catalogo, gcp) {
   const v = catalogo.levantamento;
   const { controlo: c, verificacao: k, confronto: a } = catalogo.precisao;
+  const grupos = new Map();
+  for (const x of catalogo.limites_incertos ?? []) grupos.set(x.onde, [...(grupos.get(x.onde) ?? []), x]);
+  if (grupos.size) {
+    const lista = new Intl.ListFormat("pt-PT");
+    $("limites-incertos").textContent = "Limites incertos: "
+      + [...grupos].map(([onde, xs]) => `${lista.format(xs.map((x) => x.id_predio))} na ${onde}.`).join(" ");
+    $("limites-incertos").hidden = false;
+  }
   const ficha = [
     ["Voo", data(v.data)], ["Drone", v.drone], ["Fotos", `${num(v.voo.n_fotos)}, gimbal a −90º`],
     ["Altura de voo", `${num(v.voo.altura_m, 1)} m`], ["GSD", `${num(v.voo.gsd_mm, 1)} mm`],

@@ -12,7 +12,10 @@ export function simboloGcp(acima) {
 
 function popup(titulo, campos, p) {
   const lista = el("dl", { class: "ficha" });
-  for (const c of campos) lista.append(el("dt", {}, c.rotulo), el("dd", {}, valor(p[c.nome], c)));
+  for (const c of campos) {
+    if (c.opcional && (p[c.nome] ?? "") === "") continue;
+    lista.append(el("dt", {}, c.rotulo), el("dd", {}, valor(p[c.nome], c)));
+  }
   return el("div", {}, el("h2", {}, titulo), lista);
 }
 

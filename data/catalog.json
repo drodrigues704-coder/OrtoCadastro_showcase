@@ -1,6 +1,6 @@
 {
   "titulo": "OrtoCadastro",
-  "gerado_utc": "2026-12-15T00:45:29Z",
+  "gerado_utc": "2026-12-15T01:13:21Z",
   "digitalizacao_concluida": false,
   "crs": {
     "calculo": "EPSG:3763",
@@ -97,6 +97,12 @@
           "nome": "logradouro_m2",
           "rotulo": "Logradouro",
           "unidade": "m²"
+        },
+        {
+          "nome": "limite_incerto",
+          "rotulo": "Limite incerto",
+          "unidade": "",
+          "opcional": true
         }
       ],
       "visivel": true
@@ -650,6 +656,24 @@
       "esquema": "esquemas/desvios.svg"
     }
   },
+  "limites_incertos": [
+    {
+      "id_predio": "P020",
+      "onde": "parte lateral"
+    },
+    {
+      "id_predio": "P022",
+      "onde": "parte de trás, junto ao monte"
+    },
+    {
+      "id_predio": "P023",
+      "onde": "parte de trás, junto ao monte"
+    },
+    {
+      "id_predio": "P024",
+      "onde": "parte de trás, junto ao monte"
+    }
+  ],
   "recortes": [
     {
       "id": "alvo_gcp",
