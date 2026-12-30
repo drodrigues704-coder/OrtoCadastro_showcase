@@ -55,6 +55,25 @@ export function estatisticas(catalogo) {
   }
 }
 
+export function validacao(catalogo) {
+  const v = catalogo.netcp;
+  if (!v) return;
+  const lista = new Intl.ListFormat("pt-PT");
+  $("netcp").append(tabela({
+    colunas: ["Código", "Regra", "Resultado"],
+    linhas: v.regras.map((r) => [r.codigo, r.regra,
+      r.cumpre ? "Cumpre" : `Não cumpre: ${num(r.n)} ${r.n === 1 ? "caso" : "casos"}, em ${lista.format(r.predios)}`]),
+  }));
+  const t = v.tolerancias;
+  const falham = v.regras.filter((r) => !r.cumpre).length;
+  $("texto-netcp").textContent = `Cumprem-se ${num(v.regras.length - falham)} das ${num(v.regras.length)} regras verificadas. `
+    + (falham ? "Os casos em falta ficam para corrigir no ArcGIS Pro. " : "")
+    + "As outras regras precisam de dados que este exercício não tem, como a Carta Cadastral, a camada de estremas ou as tabelas de titulares. "
+    + "As tolerâncias são fixadas pela DGT, fora da norma. "
+    + `Usei ${num(t.vertice_m * 1000)} mm para vértices coincidentes, ${num(t.estrema_m * 100)} cm para a estrema comum `
+    + `e ${num(t.lacuna_m2 * 1e4)} cm² para as lacunas. Uma fresta aberta conta como lacuna quando tem menos de ${num(t.fresta_m * 100)} cm de largura.`;
+}
+
 export function metodo(catalogo, gcp) {
   const v = catalogo.levantamento;
   const { controlo: c, verificacao: k, confronto: a } = catalogo.precisao;
@@ -67,7 +86,8 @@ export function metodo(catalogo, gcp) {
     $("limites-incertos").hidden = false;
   }
   const ficha = [
-    ["Voo", data(v.data)], ["Drone", v.drone], ["Fotos", `${num(v.voo.n_fotos)}, gimbal a −90º`],
+    ["Voo", data(v.data)], ...(v.data_digitalizacao ? [["Última edição da digitalização", data(v.data_digitalizacao)]] : []),
+    ["Drone", v.drone], ["Fotos", `${num(v.voo.n_fotos)}, gimbal a −90º`],
     ["Altura de voo", `${num(v.voo.altura_m, 1)} m`], ["GSD", `${num(v.voo.gsd_mm, 1)} mm`],
     ["Área coberta", `${num(v.voo.area_ha, 2)} ha`], ["GCP", `${v.gcp_terreno.n}, ${v.recetor} em RTK`],
     ["Processamento", v.software], ["Autocalibração", v.ajuste.parametros.replaceAll("-", "–")],

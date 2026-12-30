@@ -39,6 +39,7 @@ async function iniciar() {
   });
   paineis.estatisticas(catalogo);
   paineis.metodo(catalogo, geojson.gcp);
+  paineis.validacao(catalogo);
   paineis.separadores(estado.sec, (s) => { estado.sec = s; guardar(); });
 
   criarEsquadria(m.mapa);

@@ -76,12 +76,19 @@
         <h2>Digitalização</h2>
         <ul>
           <li>Todos os prédios estão delimitados por muros, visíveis na maioria dos casos. Onde o muro não se vê bem, o limite é uma interpretação.</li>
+          <li>A estrema passa pelo meio do muro. É a regra das NETCP v2.0 para o muro comum a dois prédios, no ponto 6.4.9. Quando o muro é de um só prédio, a norma manda usar a face exterior. A imagem não mostra de quem é cada muro.</li>
           <li id="limites-incertos" hidden></li>
           <li>Um limite bem desenhado mostra onde está o muro. Não mostra se coincide com o limite legal do prédio.</li>
-          <li>A área de implantação segue o contorno da cobertura. Inclui o beiral, por isso é maior do que a das paredes.</li>
+          <li>A área de implantação segue o contorno da cobertura. Inclui o beiral, por isso é maior do que a das paredes. As coberturas sobre as entradas, que só abrigam da chuva, ficam fora do edifício e contam como logradouro.</li>
+          <li>Os prédios e os edifícios mostram o bairro como estava no dia do voo.</li>
           <li>As ocupações de facto vão ficar numa camada própria, sem alterar os prédios originais. Essa camada ainda não existe.</li>
           <li>As áreas são calculadas em EPSG:3763 a partir da geometria.</li>
         </ul>
+
+        <h2>Validação pelas NETCP v2.0</h2>
+        <p>O pipeline aplica as regras do ponto 16 das NETCP v2.0 da DGT que dependem só da geometria dos prédios. Corre sobre um GeoPackage em EPSG:3763 com a camada predio do Anexo F.</p>
+        <div id="netcp" class="tabela-texto"></div>
+        <p id="texto-netcp"></p>
 
         <h2>O que não é publicado</h2>
         <p>Dados sobre os moradores e o ortomosaico em resolução total. Na app, a imagem fica limitada a cerca de 6 cm por píxel.</p>

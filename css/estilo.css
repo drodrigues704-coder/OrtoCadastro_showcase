@@ -99,6 +99,8 @@ th, td { padding: 6px 0 6px 10px; text-align: right; border-bottom: 1px solid va
 thead th { color: var(--tinta-2); font-size: 13px; vertical-align: bottom; white-space: normal; }
 th:first-child, td:first-child { text-align: left; padding-left: 0; }
 tbody th { white-space: normal; }
+.tabela-texto td { text-align: left; white-space: normal; vertical-align: top; }
+.tabela-texto th { text-align: left; vertical-align: top; }
 tbody tr.total > * { font-weight: 600; }
 .cor { display: inline-block; width: 13px; height: 13px; margin-right: 8px; vertical-align: -1px; border: 1px solid var(--tinta); }
 .ficha { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 14px; }

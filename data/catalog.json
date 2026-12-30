@@ -1,6 +1,6 @@
 {
   "titulo": "OrtoCadastro",
-  "gerado_utc": "2026-12-15T01:25:34Z",
+  "gerado_utc": "2026-12-30T22:17:50Z",
   "digitalizacao_concluida": false,
   "crs": {
     "calculo": "EPSG:3763",
@@ -298,6 +298,7 @@
   },
   "levantamento": {
     "data": "2026-12-05",
+    "data_digitalizacao": "2026-12-14",
     "drone": "DJI Mini 5 Pro",
     "recetor": "Emlid Reach RS3",
     "voo": {
@@ -674,6 +675,134 @@
       "onde": "parte de trás, junto ao monte"
     }
   ],
+  "netcp": {
+    "versao": "NETCP v2.0",
+    "regras": [
+      {
+        "codigo": "G02",
+        "regra": "As geometrias são do tipo polígono",
+        "cumpre": true,
+        "n": 0,
+        "predios": []
+      },
+      {
+        "codigo": "G04",
+        "regra": "As geometrias submetidas estão em 2D",
+        "cumpre": true,
+        "n": 0,
+        "predios": []
+      },
+      {
+        "codigo": "G05",
+        "regra": "As coordenadas estão no sistema de referência oficial aplicável ao território",
+        "cumpre": true,
+        "n": 0,
+        "predios": []
+      },
+      {
+        "codigo": "G06",
+        "regra": "Não existem geometrias inválidas",
+        "cumpre": true,
+        "n": 0,
+        "predios": []
+      },
+      {
+        "codigo": "G07",
+        "regra": "Não existem geometrias do tipo multipolígono",
+        "cumpre": true,
+        "n": 0,
+        "predios": []
+      },
+      {
+        "codigo": "G09",
+        "regra": "Cada polígono tem, pelo menos, três nós distintos",
+        "cumpre": true,
+        "n": 0,
+        "predios": []
+      },
+      {
+        "codigo": "T01",
+        "regra": "Não existem vértices redundantes ou duplicados",
+        "cumpre": false,
+        "n": 19,
+        "predios": [
+          "P001",
+          "P006",
+          "P007",
+          "P012",
+          "P013",
+          "P018",
+          "P021",
+          "P024"
+        ]
+      },
+      {
+        "codigo": "T02",
+        "regra": "Não existem vértices em falta entre estremas comuns",
+        "cumpre": false,
+        "n": 3,
+        "predios": [
+          "P016",
+          "P017",
+          "P019",
+          "P021",
+          "P022",
+          "P023"
+        ]
+      },
+      {
+        "codigo": "T04",
+        "regra": "Não existem auto-interseções nem auto-contactos",
+        "cumpre": true,
+        "n": 0,
+        "predios": []
+      },
+      {
+        "codigo": "T06",
+        "regra": "Não existem sobreposições entre polígonos da mesma camada ou de camadas diferentes",
+        "cumpre": true,
+        "n": 0,
+        "predios": []
+      },
+      {
+        "codigo": "T07",
+        "regra": "Não existem lacunas entre os polígonos, da mesma camada ou de camadas diferentes",
+        "cumpre": false,
+        "n": 1,
+        "predios": [
+          "P016",
+          "P017"
+        ]
+      },
+      {
+        "codigo": "C01",
+        "regra": "Os identificadores são únicos e válidos",
+        "cumpre": true,
+        "n": 0,
+        "predios": []
+      }
+    ],
+    "nao_verificadas": [
+      "G01",
+      "G03",
+      "G08",
+      "G10",
+      "G11",
+      "T03",
+      "T05",
+      "T08",
+      "C02",
+      "C03",
+      "C04",
+      "C05"
+    ],
+    "tolerancias": {
+      "vertice_m": 0.001,
+      "estrema_m": 0.01,
+      "lacuna_m2": 0.0001,
+      "fresta_m": 0.2
+    }
+  },
   "recortes": [
     {
       "id": "alvo_gcp",

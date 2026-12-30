@@ -29,6 +29,8 @@ As duas imagens mostram a mesma janela de 84 por 60 m.
 A área mediana dos prédios é de 156,0 m².
 
 A digitalização ainda está em curso, com garagens e anexos ainda incompletos. Por isso o logradouro está sobrestimado.
+
+A última edição da digitalização foi a 14 de dezembro de 2026.
 <!-- estatisticas:fim -->
 
 As áreas são calculadas em EPSG:3763 a partir da geometria. O logradouro é a área do prédio menos a dos edifícios.
@@ -127,9 +129,12 @@ Em cada mapa de base, a seta liga o ortomosaico à posição das mesmas marcas. 
 ## Regras da digitalização
 
 - Todos os prédios estão delimitados por muros. Na maioria dos casos o muro vê-se bem no ortomosaico. Em alguns prédios não se vê com clareza e o limite é uma interpretação minha.
+- A estrema passa pelo meio do muro. É a regra das NETCP v2.0 para o muro comum a dois prédios, no ponto 6.4.9. Quando o muro é de um só prédio, a norma manda usar a face exterior. A imagem não mostra de quem é cada muro.
 - A área de implantação segue o contorno da cobertura. Inclui o beiral, por isso é maior do que a área medida pelas paredes.
+- As coberturas sobre as entradas, que só abrigam da chuva, ficam fora do edifício e contam como logradouro.
+- Os prédios e os edifícios mostram o bairro como estava no dia do voo, 5 de dezembro de 2026.
 - As ocupações de facto vão ficar numa camada própria, sem alterar os prédios originais. Essa camada ainda não existe.
-- A topologia é validada no ArcGIS Pro, com regras contra sobreposições e buracos entre prédios.
+- A topologia é validada no ArcGIS Pro, com regras contra sobreposições e buracos entre prédios. O pipeline volta a verificá-la com as regras das NETCP v2.0.
 
 <!-- limites:inicio -->
 Limites incertos: P020 na parte lateral. P022, P023 e P024 na parte de trás, junto ao monte.
@@ -137,12 +142,39 @@ Limites incertos: P020 na parte lateral. P022, P023 e P024 na parte de trás, ju
 
 Um limite bem desenhado mostra onde está o muro. Não mostra se o muro coincide com o limite legal do prédio.
 
+## Validação pelas NETCP v2.0
+
+As NETCP v2.0 são as normas técnicas de cadastro predial da DGT, publicadas em dezembro de 2026. O pipeline aplica as regras do ponto 16 que dependem só da geometria dos prédios. Corre sobre um GeoPackage em EPSG:3763 com a camada `predio` do Anexo F, que fica no repositório privado.
+
+<!-- netcp:inicio -->
+| Código | Regra | Resultado |
+|---|---|---|
+| G02 | As geometrias são do tipo polígono | Cumpre |
+| G04 | As geometrias submetidas estão em 2D | Cumpre |
+| G05 | As coordenadas estão no sistema de referência oficial aplicável ao território | Cumpre |
+| G06 | Não existem geometrias inválidas | Cumpre |
+| G07 | Não existem geometrias do tipo multipolígono | Cumpre |
+| G09 | Cada polígono tem, pelo menos, três nós distintos | Cumpre |
+| T01 | Não existem vértices redundantes ou duplicados | Não cumpre: 19 casos, em P001, P006, P007, P012, P013, P018, P021 e P024 |
+| T02 | Não existem vértices em falta entre estremas comuns | Não cumpre: 3 casos, em P016, P017, P019, P021, P022 e P023 |
+| T04 | Não existem auto-interseções nem auto-contactos | Cumpre |
+| T06 | Não existem sobreposições entre polígonos da mesma camada ou de camadas diferentes | Cumpre |
+| T07 | Não existem lacunas entre os polígonos, da mesma camada ou de camadas diferentes | Não cumpre: 1 caso, em P016 e P017 |
+| C01 | Os identificadores são únicos e válidos | Cumpre |
+
+Cumprem-se 9 das 12 regras verificadas. Os casos em falta ficam para corrigir no ArcGIS Pro.
+
+As tolerâncias são fixadas pela DGT, fora da norma. Usei 1 mm para vértices coincidentes, 1 cm para a estrema comum e 1 cm² para as lacunas. Uma fresta aberta conta como lacuna quando tem menos de 20 cm de largura.
+<!-- netcp:fim -->
+
+As outras regras precisam de dados que este exercício não tem, como a Carta Cadastral, a camada de estremas ou as tabelas de titulares.
+
 ## Pipeline
 
 O pipeline é um conjunto de scripts Python que corre sempre que a digitalização muda. O código fica privado. As etapas são estas:
 
 1. Lê os prédios, os edifícios e a área de interesse da geodatabase do ArcGIS Pro, sem a alterar.
-2. Valida a geometria. Repara polígonos inválidos e avisa quando um edifício sai do prédio ou quando dois prédios se sobrepõem. Se encontrar dois prédios com o mesmo identificador, interrompe a corrida.
+2. Valida a geometria. Repara polígonos inválidos e avisa quando um edifício sai do prédio ou quando dois prédios se sobrepõem. Se encontrar dois prédios com o mesmo identificador, interrompe a corrida. Depois grava o GeoPackage dos prédios e aplica-lhe as regras das NETCP.
 3. Recalcula áreas e perímetros em EPSG:3763. Os valores escritos na geodatabase não são usados.
 4. Lê o relatório do Metashape. Lê também os ficheiros exportados das câmaras e dos marcadores. Confirma que as coordenadas dos GCP são as mesmas no Emlid e no Metashape. O RMSE recalculado tem de ser igual ao do relatório.
 5. Recorta o ortomosaico pela área de interesse e gera tiles WebP do zoom 16 ao 21.
