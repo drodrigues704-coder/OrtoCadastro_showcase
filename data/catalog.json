@@ -1,6 +1,6 @@
 {
   "titulo": "OrtoCadastro",
-  "gerado_utc": "2026-12-30T22:17:50Z",
+  "gerado_utc": "2026-12-30T22:42:51Z",
   "digitalizacao_concluida": false,
   "crs": {
     "calculo": "EPSG:3763",
@@ -724,15 +724,8 @@
         "codigo": "T01",
         "regra": "Não existem vértices redundantes ou duplicados",
         "cumpre": false,
-        "n": 19,
+        "n": 2,
         "predios": [
-          "P001",
-          "P006",
-          "P007",
-          "P012",
-          "P013",
-          "P018",
-          "P021",
           "P024"
         ]
       },

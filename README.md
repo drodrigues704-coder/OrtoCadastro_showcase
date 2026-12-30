@@ -155,7 +155,7 @@ As NETCP v2.0 são as normas técnicas de cadastro predial da DGT, publicadas em
 | G06 | Não existem geometrias inválidas | Cumpre |
 | G07 | Não existem geometrias do tipo multipolígono | Cumpre |
 | G09 | Cada polígono tem, pelo menos, três nós distintos | Cumpre |
-| T01 | Não existem vértices redundantes ou duplicados | Não cumpre: 19 casos, em P001, P006, P007, P012, P013, P018, P021 e P024 |
+| T01 | Não existem vértices redundantes ou duplicados | Não cumpre: 2 casos, em P024 |
 | T02 | Não existem vértices em falta entre estremas comuns | Não cumpre: 3 casos, em P016, P017, P019, P021, P022 e P023 |
 | T04 | Não existem auto-interseções nem auto-contactos | Cumpre |
 | T06 | Não existem sobreposições entre polígonos da mesma camada ou de camadas diferentes | Cumpre |
